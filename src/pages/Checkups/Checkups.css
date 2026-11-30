@@ -17,15 +17,32 @@
 }
 
 /* ==============================
+   GLOBAL WIDTH
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==============================
    MAIN PAGE
 ================================ */
 
 .checkups-page {
   width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 25px 32px;
-  box-sizing: border-box;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 25px 5%;
   font-family: Arial, sans-serif;
   color: #252525;
   background: #ffffff;
@@ -55,8 +72,8 @@
 
 .category-list {
   display: flex;
-  align-items: center;
-  gap: 30px;
+  align-items: flex-start;
+  gap: 40px;
   overflow-x: auto;
   padding: 10px 5px 20px;
   margin-bottom: 15px;
@@ -78,7 +95,7 @@
 }
 
 .category-item {
-  min-width: 75px;
+  min-width: 110px;
   flex-shrink: 0;
   text-align: center;
   cursor: pointer;
@@ -90,12 +107,12 @@
 ================================ */
 
 .category-circle {
-  width: 60px;
-  height: 60px;
-  margin: 0 auto 10px;
+  width: 115px;
+  height: 115px;
+  margin: 0 auto 12px;
   padding: 3px;
+
   border-radius: 50%;
-  box-sizing: border-box;
   overflow: hidden;
 
   display: flex;
@@ -110,14 +127,25 @@
   transition: 0.3s ease;
 }
 
-/* COMPLETE IMAGE - NO CUTTING */
+/* ==============================
+   CATEGORY IMAGE
+================================ */
 
-.category-image {
-  width: 100%;
-  height: 100%;
+.category-circle img,
+.category-circle .category-image {
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: none !important;
+  max-height: none !important;
+
   display: block;
-  object-fit: contain;
-  object-position: center;
+  padding: 0;
+  margin: 0;
+
+  object-fit: cover !important;
+  object-position: center center;
+
   border-radius: 50%;
 }
 
@@ -129,12 +157,15 @@
     var(--bluelinemd-gradient) border-box;
 
   border: 2px solid transparent;
-  box-shadow: 0 4px 12px rgba(0, 143, 156, 0.15);
+
+  box-shadow: 0 4px 12px rgba(0, 143, 156, 0.2);
 }
+
+/* CATEGORY NAME */
 
 .category-item p {
   margin: 0;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 500;
   color: #444;
 }
@@ -142,6 +173,12 @@
 .category-item.active p {
   color: var(--bluelinemd-blue);
   font-weight: 700;
+}
+
+/* CATEGORY HOVER */
+
+.category-item:hover .category-circle {
+  transform: scale(1.05);
 }
 
 /* ==============================
@@ -183,8 +220,10 @@
 
 .checkup-cards {
   display: grid;
+  width: 100%;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 
 /* ==============================
@@ -192,6 +231,10 @@
 ================================ */
 
 .checkup-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 270px;
+
   background: #ffffff;
   border: 1.5px solid #008f9c;
   border-radius: 16px;
@@ -201,8 +244,6 @@
   flex-direction: column;
   justify-content: space-between;
 
-  min-height: 270px;
-  box-sizing: border-box;
   transition: 0.3s ease;
 }
 
@@ -272,7 +313,6 @@
 
   padding: 12px 14px 12px 18px;
   margin-top: auto;
-
   border: none;
 }
 
@@ -338,15 +378,11 @@
   white-space: nowrap;
 }
 
-/* PLUS SYMBOL */
-
 .add-button span {
   color: var(--bluelinemd-pink);
   font-size: 17px;
   font-weight: 800;
 }
-
-/* NO HOVER CHANGE */
 
 .add-button:hover {
   background:
@@ -361,21 +397,21 @@
 ================================ */
 
 @media (max-width: 992px) {
+  .checkups-page {
+    padding: 20px 3%;
+  }
+
   .checkup-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .category-list {
-    gap: 25px;
-  }
-
-  .category-item {
-    min-width: 75px;
+    gap: 30px;
   }
 
   .category-circle {
-    width: 60px;
-    height: 60px;
+    width: 100px;
+    height: 100px;
   }
 
   .checkup-card {
@@ -389,6 +425,7 @@
 
 @media (max-width: 600px) {
   .checkups-page {
+    width: 100%;
     padding: 15px;
   }
 
@@ -397,16 +434,16 @@
   }
 
   .category-list {
-    gap: 15px;
+    gap: 20px;
   }
 
   .category-item {
-    min-width: 65px;
+    min-width: 85px;
   }
 
   .category-circle {
-    width: 60px;
-    height: 60px;
+    width: 85px;
+    height: 85px;
   }
 
   .category-item p {

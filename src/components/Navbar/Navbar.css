@@ -91,7 +91,7 @@
   border-color: #008F9C;
 }
 
-/* Search Placeholder */
+/* SEARCH PLACEHOLDER */
 
 .search-placeholder {
   position: absolute;
@@ -119,15 +119,13 @@
   display: none;
 }
 
-/* Cursor Animation */
-
 @keyframes blinkCursor {
   50% {
     border-color: transparent;
   }
 }
 
-/* Search Icon */
+/* SEARCH ICON */
 
 .search-icon {
   position: absolute;
@@ -167,15 +165,18 @@
 }
 
 /* ==============================
-   CART AND ACCOUNT BUTTONS
+   CART BUTTON
 ================================ */
 
 .nav-icon-btn {
   width: 42px;
   height: 42px;
+  min-width: 42px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   border: none;
   border-radius: 50%;
   background-color: #eef4ff;
@@ -194,20 +195,35 @@
   height: 23px;
 }
 
-/* My Account Profile Icon */
+/* ==============================
+   MY ACCOUNT BUTTON
+================================ */
 
 .my-account-btn {
   width: 42px;
   height: 42px;
+  min-width: 42px;
   padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   border: none;
   border-radius: 50%;
   background-color: #eef4ff;
   color: #008F9C;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .my-account-btn:hover {
   background-color: #e2ecff;
+}
+
+.my-account-btn svg {
+  width: 23px;
+  height: 23px;
 }
 
 /* ==============================
@@ -238,29 +254,113 @@
 ================================ */
 
 @media (max-width: 800px) {
+
   .navbar {
-    flex-wrap: wrap;
+    width: 100%;
     height: auto;
-    padding: 15px 20px;
-    gap: 15px;
+    min-height: 65px;
+    padding: 12px 15px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 12px;
   }
+
+  /* LOGO AND LOCATION */
 
   .nav-location {
     order: 1;
+    flex-shrink: 0;
+    gap: 7px;
   }
+
+  .nav-logo {
+    width: 45px;
+  }
+
+  .location-details {
+    gap: 3px;
+  }
+
+  .location-city {
+    font-size: 13px;
+  }
+
+  .location-area {
+    font-size: 11px;
+  }
+
+  /* NAVIGATION LINKS */
 
   .nav-links {
     order: 2;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 12px;
+    flex-shrink: 0;
+    margin-left: auto;
   }
+
+  .nav-links a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* CART */
 
   .nav-icon-btn {
     order: 3;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    flex-shrink: 0;
   }
+
+  .nav-icon-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* MY ACCOUNT */
+
+  .my-account-btn {
+    order: 3;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    flex-shrink: 0;
+  }
+
+  .my-account-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* SEARCH BAR SECOND ROW */
 
   .nav-search {
     order: 4;
     flex: 0 0 100%;
+    width: 100%;
     max-width: 100%;
+    margin: 0;
+  }
+
+  .nav-search input {
+    width: 100%;
+    height: 42px;
+    font-size: 14px;
+  }
+
+  .search-placeholder {
+    font-size: 14px;
   }
 }
 
@@ -269,52 +369,109 @@
 ================================ */
 
 @media (max-width: 500px) {
+
   .navbar {
-    padding: 12px;
-    gap: 12px;
+    padding: 10px 8px;
+    gap: 10px;
+  }
+
+  .nav-location {
+    gap: 5px;
   }
 
   .nav-logo {
-    width: 50px;
+    width: 38px;
   }
 
   .location-city {
-    font-size: 13px;
-  }
-
-  .location-area {
     font-size: 12px;
   }
 
+  .location-area {
+    font-size: 10px;
+  }
+
+  .dropdown-arrow {
+    font-size: 15px;
+  }
+
   .nav-links {
-    gap: 12px;
+    gap: 8px;
+    margin-left: auto;
   }
 
   .nav-links a {
-    font-size: 13px;
+    font-size: 12px;
   }
 
-  .nav-icon-btn {
-    width: 36px;
-    height: 36px;
-  }
-
-  .nav-icon-btn svg {
-    width: 20px;
-    height: 20px;
-  }
-
+  .nav-icon-btn,
   .my-account-btn {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+
+  .nav-icon-btn svg,
+  .my-account-btn svg {
+    width: 18px;
+    height: 18px;
   }
 
   .nav-search input {
-    height: 42px;
-    font-size: 14px;
+    height: 40px;
+    font-size: 13px;
   }
 
   .search-placeholder {
-    font-size: 14px;
+    font-size: 13px;
+  }
+
+  .search-icon {
+    right: 12px;
+  }
+}
+
+/* ==============================
+   VERY SMALL MOBILE
+================================ */
+
+@media (max-width: 360px) {
+
+  .navbar {
+    padding: 10px 5px;
+    gap: 6px;
+  }
+
+  .nav-logo {
+    width: 32px;
+  }
+
+  .location-city {
+    font-size: 10px;
+  }
+
+  .location-area {
+    font-size: 9px;
+  }
+
+  .nav-links {
+    gap: 5px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .nav-icon-btn,
+  .my-account-btn {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+  }
+
+  .nav-icon-btn svg,
+  .my-account-btn svg {
+    width: 16px;
+    height: 16px;
   }
 }
